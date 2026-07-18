@@ -81,14 +81,14 @@ export function Sidebar() {
       <div className="flex-1 py-4 px-3 space-y-5 overflow-y-auto">
         <div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2 px-1">
-            Opérations
+            {t("nav.operations")}
           </div>
           <div className="space-y-0.5">{renderNavItems(operationsNav)}</div>
         </div>
 
         <div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2 px-1">
-            Système
+            {t("nav.system")}
           </div>
           <div className="space-y-0.5">{renderNavItems(systemNav)}</div>
         </div>
@@ -104,7 +104,7 @@ export function Sidebar() {
           }`}
         >
           <Settings className={`w-4 h-4 mr-2.5 ${location === "/settings" ? "text-white" : "text-slate-400"}`} />
-          Paramètres
+          {t("nav.settings")}
         </Link>
       </div>
     </div>
