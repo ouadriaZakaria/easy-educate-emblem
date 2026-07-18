@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Search, User, Building, Palette, Globe, LogOut, Bell } from "lucide-react";
+import { User, Building, Palette, Globe, LogOut, Bell } from "lucide-react";
 import { useLocation } from "@/lib/wouter-compat";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useApp } from "@/context/AppContext";
@@ -7,16 +6,9 @@ import { useToast } from "@/hooks/use-toast";
 
 export function Topbar() {
   const [_, setLocation] = useLocation();
-  const [searchQuery, setSearchQuery] = useState("");
   const { orgSettings, getUnreadNotificationsCount } = useApp();
   const { toast } = useToast();
   const unreadCount = getUnreadNotificationsCount();
-
-  const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && searchQuery.trim()) {
-      setLocation(`/search?q=${encodeURIComponent(searchQuery)}`);
-    }
-  };
 
   const handleLogout = () => {
     toast({ title: "Déconnexion en cours…" });
@@ -47,24 +39,7 @@ export function Topbar() {
       </div>
 
       <div className="flex items-center space-x-4">
-        {/* Search */}
-        <div className="relative w-64">
-          <Search
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 cursor-pointer"
-            onClick={() =>
-              searchQuery.trim() &&
-              setLocation(`/search?q=${encodeURIComponent(searchQuery)}`)
-            }
-          />
-          <input
-            type="text"
-            placeholder="Rechercher (étudiants, reçus...)"
-            className="w-full h-9 pl-9 pr-4 rounded-md border border-slate-200 bg-slate-50/50 text-sm shadow-sm transition-colors placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 focus-visible:bg-white"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            onKeyDown={handleSearch}
-          />
-        </div>
+
 
         {/* Notification bell */}
         <button
