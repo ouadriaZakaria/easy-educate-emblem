@@ -4,25 +4,27 @@ import {
   BookOpen, Calendar, CreditCard, Bell, Settings, Layers 
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { useI18n } from "@/context/I18nContext";
 
 export function Sidebar() {
   const [location] = useLocation();
   const { getUnreadNotificationsCount, orgSettings } = useApp();
+  const { t } = useI18n();
   
   const unreadCount = getUnreadNotificationsCount();
 
   const operationsNav = [
-    { name: "Dashboard", href: "/", icon: LayoutDashboard },
-    { name: "Étudiants", href: "/students", icon: Users },
-    { name: "Enseignants", href: "/teachers", icon: GraduationCap },
-    { name: "Salles", href: "/classrooms", icon: DoorOpen },
-    { name: "Classes", href: "/classes", icon: BookOpen },
-    { name: "Emploi du temps", href: "/schedule", icon: Calendar },
-    { name: "Paiements", href: "/payments", icon: CreditCard },
+    { name: t("nav.dashboard"), href: "/", icon: LayoutDashboard },
+    { name: t("nav.students"), href: "/students", icon: Users },
+    { name: t("nav.teachers"), href: "/teachers", icon: GraduationCap },
+    { name: t("nav.classrooms"), href: "/classrooms", icon: DoorOpen },
+    { name: t("nav.classes"), href: "/classes", icon: BookOpen },
+    { name: t("nav.schedule"), href: "/schedule", icon: Calendar },
+    { name: t("nav.payments"), href: "/payments", icon: CreditCard },
   ];
 
   const systemNav = [
-    { name: "Notifications", href: "/notifications", icon: Bell, badge: unreadCount },
+    { name: t("nav.notifications"), href: "/notifications", icon: Bell, badge: unreadCount },
   ];
 
   const renderNavItems = (items: any[]) => {
@@ -79,14 +81,14 @@ export function Sidebar() {
       <div className="flex-1 py-4 px-3 space-y-5 overflow-y-auto">
         <div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2 px-1">
-            Opérations
+            {t("nav.operations")}
           </div>
           <div className="space-y-0.5">{renderNavItems(operationsNav)}</div>
         </div>
 
         <div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-2 px-1">
-            Système
+            {t("nav.system")}
           </div>
           <div className="space-y-0.5">{renderNavItems(systemNav)}</div>
         </div>
@@ -102,7 +104,7 @@ export function Sidebar() {
           }`}
         >
           <Settings className={`w-4 h-4 mr-2.5 ${location === "/settings" ? "text-white" : "text-slate-400"}`} />
-          Paramètres
+          {t("nav.settings")}
         </Link>
       </div>
     </div>

@@ -84,6 +84,8 @@ export interface ClassGroup {
   status: 'active' | 'finished' | 'upcoming';
 }
 
+export type ScheduleVariant = 'normal' | 'ramadan' | 'vacances';
+
 export interface ScheduleSlot {
   id: string;
   classId: string;
@@ -91,6 +93,9 @@ export interface ScheduleSlot {
   startTime: string;
   endTime: string;
   recurrence: 'weekly';
+  variant?: ScheduleVariant;
+  dateStart?: string; // ISO date, optional override window
+  dateEnd?: string;
 }
 
 export interface Package {

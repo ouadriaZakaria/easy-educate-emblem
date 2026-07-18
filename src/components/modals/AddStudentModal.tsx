@@ -191,7 +191,7 @@ export function AddStudentModal({ open, onOpenChange, studentId, initialData }: 
                     className={`w-full border rounded-md p-2 text-sm ${errors.firstName ? 'border-red-400 bg-red-50' : ''}`}
                     value={formData.firstName}
                     onChange={e => set("firstName", e.target.value)}
-                    maxLength={50}
+                    maxLength={30}
                   />
                   {errors.firstName && <p className="text-xs text-red-500">{errors.firstName}</p>}
                 </div>
@@ -202,7 +202,7 @@ export function AddStudentModal({ open, onOpenChange, studentId, initialData }: 
                     className={`w-full border rounded-md p-2 text-sm ${errors.lastName ? 'border-red-400 bg-red-50' : ''}`}
                     value={formData.lastName}
                     onChange={e => set("lastName", e.target.value)}
-                    maxLength={50}
+                    maxLength={30}
                   />
                   {errors.lastName && <p className="text-xs text-red-500">{errors.lastName}</p>}
                 </div>
@@ -290,7 +290,7 @@ export function AddStudentModal({ open, onOpenChange, studentId, initialData }: 
                         className={`w-full border rounded-md p-2 text-sm ${errors.parentFirstName ? 'border-red-400 bg-red-50' : ''}`}
                         value={formData.parentFirstName}
                         onChange={e => set("parentFirstName", e.target.value)}
-                        maxLength={50}
+                        maxLength={30}
                       />
                       {errors.parentFirstName && <p className="text-xs text-red-500">{errors.parentFirstName}</p>}
                     </div>
@@ -301,7 +301,7 @@ export function AddStudentModal({ open, onOpenChange, studentId, initialData }: 
                         className={`w-full border rounded-md p-2 text-sm ${errors.parentLastName ? 'border-red-400 bg-red-50' : ''}`}
                         value={formData.parentLastName}
                         onChange={e => set("parentLastName", e.target.value)}
-                        maxLength={50}
+                        maxLength={30}
                       />
                       {errors.parentLastName && <p className="text-xs text-red-500">{errors.parentLastName}</p>}
                     </div>
