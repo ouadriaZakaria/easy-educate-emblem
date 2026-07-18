@@ -126,3 +126,50 @@
   background-color: hsl(var(--sidebar-accent));
   color: hsl(var(--sidebar-accent-foreground));
 }
+
+/* Form inputs inside page-style dialogs (form-as-page look) */
+@layer components {
+  .form-page-dialog input[type="text"],
+  .form-page-dialog input[type="email"],
+  .form-page-dialog input[type="tel"],
+  .form-page-dialog input[type="number"],
+  .form-page-dialog input[type="date"],
+  .form-page-dialog input[type="password"],
+  .form-page-dialog input:not([type]),
+  .form-page-dialog select,
+  .form-page-dialog textarea {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: rgb(15 23 42);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .form-page-dialog input[type="checkbox"],
+  .form-page-dialog input[type="radio"] {
+    width: auto;
+    padding: 0;
+    accent-color: rgb(37 99 235);
+  }
+
+  .form-page-dialog input::placeholder,
+  .form-page-dialog textarea::placeholder {
+    color: rgb(148 163 184);
+  }
+
+  .form-page-dialog input:focus,
+  .form-page-dialog select:focus,
+  .form-page-dialog textarea:focus {
+    outline: none;
+    border-color: rgb(59 130 246);
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 0.15);
+  }
+
+  .form-page-dialog label {
+    color: rgb(51 65 85);
+    font-weight: 500;
+  }
+}
