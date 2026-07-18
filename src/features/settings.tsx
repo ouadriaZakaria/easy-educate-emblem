@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Shell } from "@/components/layout/shell";
 import { useApp } from "@/context/AppContext";
+import { useI18n, type Language } from "@/context/I18nContext";
 import { useToast } from "@/hooks/use-toast";
 import { useSearch } from "@/lib/wouter-compat";
 
@@ -37,14 +38,11 @@ export default function Settings() {
   }, [theme]);
 
   // ── Language ────────────────────────────────────────────────
-  const [language, setLanguage] = useState(
-    () => localStorage.getItem("language") || "Français"
-  );
+  const { language, setLanguage, t } = useI18n();
 
-  const handleLanguageChange = (lang: string) => {
+  const handleLanguageChange = (lang: Language) => {
     setLanguage(lang);
-    localStorage.setItem("language", lang);
-    toast({ title: "Langue mise à jour", description: `Langue sélectionnée: ${lang}` });
+    toast({ title: t("settings.language"), description: lang });
   };
 
   // ── Org / branding form ────────────────────────────────────
@@ -385,11 +383,11 @@ export default function Settings() {
               <div className="space-y-4 max-w-sm">
                 <label className="text-sm font-medium text-slate-700">Langue de l'interface</label>
                 <div className="space-y-2">
-                  {[
+                  {([
                     { code: "العربية", label: "العربية", flag: "🇩🇿" },
                     { code: "Français", label: "Français", flag: "🇫🇷" },
                     { code: "English", label: "English", flag: "🇬🇧" },
-                  ].map((lang) => (
+                  ] as { code: Language; label: string; flag: string }[]).map((lang) => (
                     <label
                       key={lang.code}
                       className={`flex items-center gap-3 px-4 py-3 rounded-lg border-2 cursor-pointer transition-colors ${
@@ -409,14 +407,13 @@ export default function Settings() {
                       <span className="text-lg">{lang.flag}</span>
                       <span className="text-sm font-medium text-slate-700">{lang.label}</span>
                       {language === lang.code && (
-                        <span className="ml-auto text-blue-600 text-xs font-semibold">Actif</span>
+                        <span className="ms-auto text-blue-600 text-xs font-semibold">Actif</span>
                       )}
                     </label>
                   ))}
                 </div>
-                <div className="p-3 bg-amber-50 text-amber-800 text-xs rounded-lg border border-amber-100">
-                  La traduction complète de l'interface sera disponible dans la prochaine version. La
-                  préférence est sauvegardée.
+                <div className="p-3 bg-emerald-50 text-emerald-800 text-xs rounded-lg border border-emerald-100">
+                  {t("settings.language.hint")}
                 </div>
               </div>
             </div>
