@@ -9,38 +9,279 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as ScheduleRouteImport } from './routes/schedule'
+import { Route as PaymentsRouteImport } from './routes/payments'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ExamsRouteImport } from './routes/exams'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TeachersIndexRouteImport } from './routes/teachers.index'
+import { Route as StudentsIndexRouteImport } from './routes/students.index'
+import { Route as ClassroomsIndexRouteImport } from './routes/classrooms.index'
+import { Route as ClassesIndexRouteImport } from './routes/classes.index'
+import { Route as TeachersIdRouteImport } from './routes/teachers.$id'
+import { Route as StudentsIdRouteImport } from './routes/students.$id'
+import { Route as PlanningProblemsRouteImport } from './routes/planning.problems'
+import { Route as ClassroomsIdRouteImport } from './routes/classrooms.$id'
+import { Route as ClassesIdRouteImport } from './routes/classes.$id'
 
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScheduleRoute = ScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentsRoute = PaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamsRoute = ExamsRouteImport.update({
+  id: '/exams',
+  path: '/exams',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeachersIndexRoute = TeachersIndexRouteImport.update({
+  id: '/teachers/',
+  path: '/teachers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentsIndexRoute = StudentsIndexRouteImport.update({
+  id: '/students/',
+  path: '/students/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassroomsIndexRoute = ClassroomsIndexRouteImport.update({
+  id: '/classrooms/',
+  path: '/classrooms/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassesIndexRoute = ClassesIndexRouteImport.update({
+  id: '/classes/',
+  path: '/classes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeachersIdRoute = TeachersIdRouteImport.update({
+  id: '/teachers/$id',
+  path: '/teachers/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentsIdRoute = StudentsIdRouteImport.update({
+  id: '/students/$id',
+  path: '/students/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanningProblemsRoute = PlanningProblemsRouteImport.update({
+  id: '/planning/problems',
+  path: '/planning/problems',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassroomsIdRoute = ClassroomsIdRouteImport.update({
+  id: '/classrooms/$id',
+  path: '/classrooms/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClassesIdRoute = ClassesIdRouteImport.update({
+  id: '/classes/$id',
+  path: '/classes/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/exams': typeof ExamsRoute
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/schedule': typeof ScheduleRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/classes/$id': typeof ClassesIdRoute
+  '/classrooms/$id': typeof ClassroomsIdRoute
+  '/planning/problems': typeof PlanningProblemsRoute
+  '/students/$id': typeof StudentsIdRoute
+  '/teachers/$id': typeof TeachersIdRoute
+  '/classes/': typeof ClassesIndexRoute
+  '/classrooms/': typeof ClassroomsIndexRoute
+  '/students/': typeof StudentsIndexRoute
+  '/teachers/': typeof TeachersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/exams': typeof ExamsRoute
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/schedule': typeof ScheduleRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/classes/$id': typeof ClassesIdRoute
+  '/classrooms/$id': typeof ClassroomsIdRoute
+  '/planning/problems': typeof PlanningProblemsRoute
+  '/students/$id': typeof StudentsIdRoute
+  '/teachers/$id': typeof TeachersIdRoute
+  '/classes': typeof ClassesIndexRoute
+  '/classrooms': typeof ClassroomsIndexRoute
+  '/students': typeof StudentsIndexRoute
+  '/teachers': typeof TeachersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/exams': typeof ExamsRoute
+  '/notifications': typeof NotificationsRoute
+  '/payments': typeof PaymentsRoute
+  '/schedule': typeof ScheduleRoute
+  '/search': typeof SearchRoute
+  '/settings': typeof SettingsRoute
+  '/classes/$id': typeof ClassesIdRoute
+  '/classrooms/$id': typeof ClassroomsIdRoute
+  '/planning/problems': typeof PlanningProblemsRoute
+  '/students/$id': typeof StudentsIdRoute
+  '/teachers/$id': typeof TeachersIdRoute
+  '/classes/': typeof ClassesIndexRoute
+  '/classrooms/': typeof ClassroomsIndexRoute
+  '/students/': typeof StudentsIndexRoute
+  '/teachers/': typeof TeachersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/exams'
+    | '/notifications'
+    | '/payments'
+    | '/schedule'
+    | '/search'
+    | '/settings'
+    | '/classes/$id'
+    | '/classrooms/$id'
+    | '/planning/problems'
+    | '/students/$id'
+    | '/teachers/$id'
+    | '/classes/'
+    | '/classrooms/'
+    | '/students/'
+    | '/teachers/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/exams'
+    | '/notifications'
+    | '/payments'
+    | '/schedule'
+    | '/search'
+    | '/settings'
+    | '/classes/$id'
+    | '/classrooms/$id'
+    | '/planning/problems'
+    | '/students/$id'
+    | '/teachers/$id'
+    | '/classes'
+    | '/classrooms'
+    | '/students'
+    | '/teachers'
+  id:
+    | '__root__'
+    | '/'
+    | '/exams'
+    | '/notifications'
+    | '/payments'
+    | '/schedule'
+    | '/search'
+    | '/settings'
+    | '/classes/$id'
+    | '/classrooms/$id'
+    | '/planning/problems'
+    | '/students/$id'
+    | '/teachers/$id'
+    | '/classes/'
+    | '/classrooms/'
+    | '/students/'
+    | '/teachers/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExamsRoute: typeof ExamsRoute
+  NotificationsRoute: typeof NotificationsRoute
+  PaymentsRoute: typeof PaymentsRoute
+  ScheduleRoute: typeof ScheduleRoute
+  SearchRoute: typeof SearchRoute
+  SettingsRoute: typeof SettingsRoute
+  ClassesIdRoute: typeof ClassesIdRoute
+  ClassroomsIdRoute: typeof ClassroomsIdRoute
+  PlanningProblemsRoute: typeof PlanningProblemsRoute
+  StudentsIdRoute: typeof StudentsIdRoute
+  TeachersIdRoute: typeof TeachersIdRoute
+  ClassesIndexRoute: typeof ClassesIndexRoute
+  ClassroomsIndexRoute: typeof ClassroomsIndexRoute
+  StudentsIndexRoute: typeof StudentsIndexRoute
+  TeachersIndexRoute: typeof TeachersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schedule': {
+      id: '/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof ScheduleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payments': {
+      id: '/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof PaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exams': {
+      id: '/exams'
+      path: '/exams'
+      fullPath: '/exams'
+      preLoaderRoute: typeof ExamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +289,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/teachers/': {
+      id: '/teachers/'
+      path: '/teachers'
+      fullPath: '/teachers/'
+      preLoaderRoute: typeof TeachersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/students/': {
+      id: '/students/'
+      path: '/students'
+      fullPath: '/students/'
+      preLoaderRoute: typeof StudentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/classrooms/': {
+      id: '/classrooms/'
+      path: '/classrooms'
+      fullPath: '/classrooms/'
+      preLoaderRoute: typeof ClassroomsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/classes/': {
+      id: '/classes/'
+      path: '/classes'
+      fullPath: '/classes/'
+      preLoaderRoute: typeof ClassesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teachers/$id': {
+      id: '/teachers/$id'
+      path: '/teachers/$id'
+      fullPath: '/teachers/$id'
+      preLoaderRoute: typeof TeachersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/students/$id': {
+      id: '/students/$id'
+      path: '/students/$id'
+      fullPath: '/students/$id'
+      preLoaderRoute: typeof StudentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planning/problems': {
+      id: '/planning/problems'
+      path: '/planning/problems'
+      fullPath: '/planning/problems'
+      preLoaderRoute: typeof PlanningProblemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/classrooms/$id': {
+      id: '/classrooms/$id'
+      path: '/classrooms/$id'
+      fullPath: '/classrooms/$id'
+      preLoaderRoute: typeof ClassroomsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/classes/$id': {
+      id: '/classes/$id'
+      path: '/classes/$id'
+      fullPath: '/classes/$id'
+      preLoaderRoute: typeof ClassesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExamsRoute: ExamsRoute,
+  NotificationsRoute: NotificationsRoute,
+  PaymentsRoute: PaymentsRoute,
+  ScheduleRoute: ScheduleRoute,
+  SearchRoute: SearchRoute,
+  SettingsRoute: SettingsRoute,
+  ClassesIdRoute: ClassesIdRoute,
+  ClassroomsIdRoute: ClassroomsIdRoute,
+  PlanningProblemsRoute: PlanningProblemsRoute,
+  StudentsIdRoute: StudentsIdRoute,
+  TeachersIdRoute: TeachersIdRoute,
+  ClassesIndexRoute: ClassesIndexRoute,
+  ClassroomsIndexRoute: ClassroomsIndexRoute,
+  StudentsIndexRoute: StudentsIndexRoute,
+  TeachersIndexRoute: TeachersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
