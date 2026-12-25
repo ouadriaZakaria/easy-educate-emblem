@@ -53,3 +53,7 @@ npm run dev
 - `npm run preview`
 - `npm run lint`
 - `npm run format`
+
+## License
+
+Released under the [MIT License](LICENSE).
